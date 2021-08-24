@@ -2,13 +2,14 @@
 
 - [Definitions](#definitions)
 - [Requirements](#requirements)
-- [Step 1: Creating the repository](#step-1-creating-the-repository)
-  - [Step 1-1: Using GitHub](#step-1-1-using-github)
-- [Step 2: Cloning](#step-2-cloning)
-- [Step 3: Modifying](#step-3-modifying)
-  - [Step 3-1: Manually](#step-3-1-manually)
-- [Step 4 (Optional): Further modifying](#step-4-optional-further-modifying)
-- [Step 5: Committing all the changes](#step-5-committing-all-the-changes)
+- [1: Creating the repository](#1-creating-the-repository)
+  - [1-1: Using GitHub](#1-1-using-github)
+- [2: Cloning](#2-cloning)
+- [3: Modifying](#3-modifying)
+  - [3-1: Automatically](#3-1-automatically)
+  - [3-2: Manually](#3-2-manually)
+- [4 (Optional): Further modifying](#4-optional-further-modifying)
+- [5: Committing all the changes](#5-committing-all-the-changes)
 
 ## Definitions
 
@@ -33,28 +34,33 @@ the correct version of pnpm by running `pnpm --version`.
 [node]: https://nodejs.org/en/download/current
 [pnpm]: https://pnpm.io
 
-## Step 1: Creating the repository
+## 1: Creating the repository
 
-### Step 1-1: Using GitHub
+### 1-1: Using GitHub
 
-- Open the [repository](https://github.com/esdmr/template).
-- Press on “Use this template”.
-- Select the owner (henceforth referred to as the `<USER>`) and the repository
+1. Open the [repository](https://github.com/esdmr/template).
+2. Press on “Use this template”.
+3. Select the owner (henceforth referred to as the `<USER>`) and the repository
   name (henceforth referred to as the `<REPO>`).
-- Optionally enter a description (henceforth referred to as the `<DESCRIPTION>`).
-- Select a visibility.
-- Do **not** check “Include all branches”.
-- Press on “Create repository from template”.
+4. Optionally enter a description (henceforth referred to as the `<DESCRIPTION>`).
+5. Select a visibility.
+6. Do **not** check “Include all branches”.
+7. Press on “Create repository from template”.
 
-## Step 2: Cloning
+## 2: Cloning
 
-- Clone via git: `git clone https://github.com/<USER>/<REPO>`.
-- Change directory: `cd <REPO>`.
-- Install all the dependencies: `pnpm install`.
+1. Clone via git: `git clone https://github.com/<USER>/<REPO>`.
+2. Change directory: `cd <REPO>`.
+3. Install all the dependencies: `pnpm install`.
 
-## Step 3: Modifying
+## 3: Modifying
 
-### Step 3-1: Manually
+### 3-1: Automatically
+
+Run `node placeholder.cjs` and fill the placeholders for the script to
+automatically patch them in all files.
+
+### 3-2: Manually
 
 - Modify `.github/pages-template/_includes/head_custom.html` to refer to the
   correct repository.
@@ -81,7 +87,7 @@ the correct version of pnpm by running `pnpm --version`.
   ```
 - Modify `LICENSE` to refer to the correct person.
   ```diff
-  -Copyright (c) … Saeed M. Rad
+  -Copyright (c) … Saeed M Rad
   +Copyright (c) <YEAR> <NAME>
   ```
 - Modify `package.json`.
@@ -89,7 +95,7 @@ the correct version of pnpm by running `pnpm --version`.
   -"name": "@esdmr/template",
   +"name": "<PROJECT>",
    "version": "0.0.0",
-   "private": true,
+  -"private": true,
   -"description": "Template project",
   -"homepage": "https://github.com/esdmr/template#readme",
   -"bugs": "https://github.com/esdmr/template/issues",
@@ -152,18 +158,21 @@ the correct version of pnpm by running `pnpm --version`.
   +  "timezone": "<TIMEZONE>",
   ```
 
-## Step 4 (Optional): Further modifying
+## 4 (Optional): Further modifying
 
 All the following steps are optional.
 
 - Modify `.github/ISSUE_TEMPLATE`.
 - Create `.github/pages-template/_includes/footer_custom.html`.
-- Modify `LICENSE`.
-- Modify `package.json` at `license`.
+- Change the license.
+  - Modify `LICENSE`.
+  - Modify `package.json` at `license`.
+- Remove the Codecov badge of `README.md` to remove coverage status.
 - Amend the description of `README.md`.
 - Modify `renovate.json`.
+- Remove `renovate.json` to remove automatic upgrades.
 
-## Step 5: Committing all the changes
+## 5: Committing all the changes
 
 - Run `git commit -am "Fill template placeholders"`.
 - Run `git push origin`.
