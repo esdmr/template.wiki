@@ -169,6 +169,7 @@ All the following steps are optional.
   - Modify `package.json` at `license`.
 - Remove the Codecov badge of `README.md` to remove coverage status.
 - Amend the description of `README.md`.
+- Modify or remove the “Template” section of the `README.md`.
 - Modify `renovate.json`.
 - Remove `renovate.json` to remove automatic upgrades.
 
