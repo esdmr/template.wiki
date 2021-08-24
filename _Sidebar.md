@@ -1,3 +1,3 @@
-- [Template](Home.md)
+- [Template](Home)
 - How to
-  - [Create repository](How%20to/Create%20repository.md)
+  - [Create repository](create-repository)
