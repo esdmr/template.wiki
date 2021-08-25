@@ -9,7 +9,7 @@ This is a template for TypeScript projects. It provides:
 - Versioning via [Changeset][changeset],
 - Semi-automatic dependency upgrades via [Renovate bot][renovate],
 - GitHub Workflows for automated testing and documentation,
-- And optionally coverage status via [Codecov][codecov].
+- And coverage status via [Codecov][codecov].
 
 [xojs]: https://github.com/xojs/xo
 [node-tap]: https://github.com/tapjs/node-tap
