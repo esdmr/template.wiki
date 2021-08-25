@@ -1,4 +1,4 @@
-# How to create a change via pull request
+# How to propose a change via pull request
 
 - [1: Setting up](#1-setting-up)
 - [2: Applying the changes](#2-applying-the-changes)

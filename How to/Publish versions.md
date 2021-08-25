@@ -1,4 +1,4 @@
-# How to create a version
+# How to publish a version
 
 - [1: Apply the Changesets](#1-apply-the-changesets)
 - [2: Commit all the changes](#2-commit-all-the-changes)

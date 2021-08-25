@@ -2,5 +2,5 @@
 - How to
   - [Create repository](create-repository)
   - [Name branches](name-branches)
-  - [Create changes](create-changes)
-  - [Create versions](create-versions)
+  - [Propose changes](propose-changes)
+  - [Publish versions](publish-versions)
