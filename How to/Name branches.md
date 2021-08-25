@@ -2,18 +2,19 @@
 
 - [For pull requests](#for-pull-requests)
 - [For release branches](#for-release-branches)
+- [Reserved for documentation](#reserved-for-documentation)
 
 ## For pull requests
 
 Use the following pattern:
 
 ```
-<USER>/<TYPE>/<NAME>
-<USER>/<TYPE>/<SCOPE>/<NAME>
+USER/TYPE/NAME
+USER/TYPE/SCOPE/NAME
 ```
 
-- `<USER>`: Your GitHub username.
-- `<TYPE>`: Any of the following:
+- `USER`: Your GitHub username.
+- `TYPE`: Any of the following:
   - `fixes`:
     - Changes that patches a bug in the codebase.
     - Changes that improves performance.
@@ -26,8 +27,8 @@ Use the following pattern:
   - `chores`:
     - Changes that affect the build system.
     - Changes to the CI configuration files and scripts.
-- `<SCOPE>`: The specific part of the project.
-- `<NAME>`: A descriptive name explaining the change. Use dashes to separate
+- `SCOPE`: The specific part of the project.
+- `NAME`: A descriptive name explaining the change. Use dashes to separate
   words. All letters must be lowercase. Prefer the Basic Latin characters.
 
 <!-- omit in toc -->
@@ -41,7 +42,14 @@ Use the following pattern:
 Use the following pattern:
 
 ```
-releases/<MAJOR>
+releases/MAJOR
 ```
 
-- `<MAJOR>`: The major part of the version in `package.json`.
+- `MAJOR`: The major part of the version in `package.json`.
+
+## Reserved for documentation
+
+The documentation CI reserves, creates, and manages the following branches:
+
++ `docs`: Markdown documentation files.
++ `gh-pages`: GitHub Pages website files.

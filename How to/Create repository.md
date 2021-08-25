@@ -1,27 +1,14 @@
 # How to create a new repository
 
-- [Definitions](#definitions)
 - [Requirements](#requirements)
-- [1: Creating the repository](#1-creating-the-repository)
-  - [1-1: Using GitHub](#1-1-using-github)
-- [2: Cloning](#2-cloning)
-- [3: Modifying](#3-modifying)
-  - [3-1: Automatically](#3-1-automatically)
-  - [3-2: Manually](#3-2-manually)
-- [4 (Optional): Further modifying](#4-optional-further-modifying)
-- [5: Committing all the changes](#5-committing-all-the-changes)
-
-## Definitions
-
-- `<USER>`: Your GitHub username or name of an organization.
-- `<REPO>`: Name of the new repository.
-- `<PACKAGE>`: Name of the package.
-- `<PROJECT>`: Human readable name of the project.
-- `<DESCRIPTION>`: Description of the repository.
-- `<NAME>`: Your name.
-- `<EMAIL>`: Your public email address.
-- `<YEAR>`: The current year written in long form (four digits).
-- `<TIMEZONE>`: Your [IANA Time Zone](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones).
+- [Creating the repository](#creating-the-repository)
+  - [Using GitHub](#using-github)
+  - [Using GitHub CLI (`gh`)](#using-github-cli-gh)
+- [Installing](#installing)
+- [Modifying](#modifying)
+  - [Automatically](#automatically)
+  - [Manually](#manually)
+- [Committing all the changes](#committing-all-the-changes)
 
 ## Requirements
 
@@ -34,146 +21,64 @@ the correct version of pnpm by running `pnpm --version`.
 [node]: https://nodejs.org/en/download/current
 [pnpm]: https://pnpm.io
 
-## 1: Creating the repository
+## Creating the repository
 
-### 1-1: Using GitHub
+### Using GitHub
 
 1. Open the [repository](https://github.com/esdmr/template).
 2. Press on “Use this template”.
-3. Select the owner (henceforth referred to as the `<USER>`) and the repository
-  name (henceforth referred to as the `<REPO>`).
-4. Optionally enter a description (henceforth referred to as the `<DESCRIPTION>`).
+3. Select the owner and the repository name.
+4. Optionally enter a description.
 5. Select a visibility.
 6. Do **not** check “Include all branches”.
 7. Press on “Create repository from template”.
+8. Clone: `git clone https://github.com/USER/REPO`.
 
-## 2: Cloning
+### Using GitHub CLI (`gh`)
 
-1. Clone via git: `git clone https://github.com/<USER>/<REPO>`.
-2. Change directory: `cd <REPO>`.
-3. Install all the dependencies: `pnpm install`.
+Run the following command. The repository should automatically be cloned
+afterwards. `USER` is the name of the owner and `REPO` is the name of the
+repository.
 
-## 3: Modifying
+```sh
+gh repo create USER/REPO --confirm --public \
+  --description DESCRIPTION \
+  --homepage https://USER.github.io/REPO/ \
+  --template esdmr/template
+```
 
-### 3-1: Automatically
+## Installing
+
+1. Change directory: `cd REPO`.
+2. Install all the dependencies: `pnpm install`.
+
+## Modifying
+
+### Automatically
 
 Run `node placeholder.cjs` and fill the placeholders for the script to
 automatically patch them in all files.
 
-### 3-2: Manually
+### Manually
 
 - Modify `.github/pages-template/_includes/head_custom.html` to refer to the
   correct repository.
-  ```diff
-  -	src="https://esdmr.github.io/template/…
-  +	src="https://<USER>.github.io/<REPO>/…
-  ```
 - Modify `.github/pages-template/_config.yml` to refer to the correct
   repository.
-  ```diff
-  -url: https://esdmr.github.io
-  -baseurl: template/
-  +url: https://<USER>.github.io
-  +baseurl: <REPO>/
-   aux_links:
-     "Open repo in GitHub":
-  -   - https://github.com/esdmr/template/
-  +   - https://github.com/<USER>/<REPO>/
-  ```
 - Modify `CODE_OF_CONDUCT.md` to refer to the correct email address.
-  ```diff
-  -… esdmr0@gmail.com …
-  +… <EMAIL> …
-  ```
 - Modify `LICENSE` to refer to the correct person.
-  ```diff
-  -Copyright (c) … Saeed M Rad
-  +Copyright (c) <YEAR> <NAME>
-  ```
-- Modify `package.json`.
-  ```diff
-  -"name": "@esdmr/template",
-  +"name": "<PROJECT>",
-   "version": "0.0.0",
-  -"private": true,
-  -"description": "Template project",
-  -"homepage": "https://github.com/esdmr/template#readme",
-  -"bugs": "https://github.com/esdmr/template/issues",
-  -"repository": "https://github.com/esdmr/template",
-  +"description": "<DESCRIPTION>",
-  +"homepage": "https://github.com/<USER>/<REPO>#readme",
-  +"bugs": "https://github.com/<USER>/<REPO>/issues",
-  +"repository": "https://github.com/<USER>/<REPO>",
-   "license": "MIT",
-  -"author": "Saeed M Rad <esdmr0@gmail.com> (https://github.com/esdmr)",
-  +"author": "<NAME> <<EMAIL>> (https://github.com/<USER>)",
-  ```
-- Modify `README`. (Note: The following diff may be outdated.)
-  ```diff
-  -# Template Project
-  -[![GitHub workflow](https://img.shields.io/github/workflow/status/esdmr/template/CI/master?label=test&labelColor=0F0F0F&logo=github)][workflow]
-  -[![Codecov coverage](https://img.shields.io/codecov/c/gh/esdmr/template/master?labelColor=0F0F0F&logo=CodeCov&logoColor=FF66B0)][codecov]
-  -[![License](https://img.shields.io/github/license/esdmr/template?labelColor=0F0F0F&color=005C9A)][license]
-  +# <PROJECT>
-  +[![GitHub workflow](https://img.shields.io/github/workflow/status/<USER>/<REPO>/CI/master?label=test&labelColor=0F0F0F&logo=github)][workflow]
-  +[![Codecov coverage](https://img.shields.io/codecov/c/gh/<USER>/<REPO>/master?labelColor=0F0F0F&logo=CodeCov&logoColor=FF66B0)][codecov]
-  +[![License](https://img.shields.io/github/license/<USER>/<REPO>?labelColor=0F0F0F&color=005C9A)][license]
-   [![NodeJS version](https://img.shields.io/badge/node-≥16-005C9A?labelColor=0F0F0F&logo=node.js&logoColor=00B834)][node]
-   [![pnpm version](https://img.shields.io/badge/pnpm-6-005C9A?labelColor=0F0F0F&logo=pnpm)][pnpm]
+- Modify `package.json` to refer to the correct project name, repository
+  address, and author. Also remove the private declaration.
+- Modify `README` to refer to the correct project name, repository address, and
+  description. Also remove the sections marked with
+  `<!-- #region placeholder delete -->`.
+- Modify `renovate.json` to refer to the correct IANA timezone.
+- Clear `src/main.ts`.
+- Clear `test/main.ts`.
+- Delete every file under `examples`.
+- Delete `placeholder.cjs`.
 
-  -[workflow]: https://github.com/esdmr/template/actions/workflows/ci.yml
-  -[codecov]: https://codecov.io/gh/esdmr/template
-  -[license]: https://github.com/esdmr/template/blob/master/LICENSE
-  +[workflow]: https://github.com/<USER>/<REPO>/actions/workflows/ci.yml
-  +[codecov]: https://codecov.io/gh/<USER>/<REPO>
-  +[license]: https://github.com/<USER>/<REPO>/blob/master/LICENSE
-   [node]: https://nodejs.org/en/download/current
-   [pnpm]: https://pnpm.io
+## Committing all the changes
 
-  -This is a template for TypeScript projects.
-  -Further information at [the wiki](https://github.com/esdmr/template/wiki).
-  +<DESCRIPTION>
-  ```
-  ```diff
-  -npm install --save @esdmr/template
-  +npm install --save <PACKAGE>
-   # Or
-  -yarn add @esdmr/template
-  +yarn add <PACKAGE>
-   # Or
-  -pnpm install @esdmr/template
-  +pnpm install <PACKAGE>
-  ```
-  ```diff
-  -git clone https://github.com/esdmr/template.git
-  +git clone https://github.com/<USER>/<REPO>.git
-  ```
-  ```diff
-  -Available at [the GitHub Pages](https://esdmr.github.io/template/).
-  +Available at [the GitHub Pages](https://<USER>.github.io/<REPO>/).
-  ```
-- Modify `renovate.json` to refer to the correct timezone.
-  ```diff
-  -  "timezone": "IR",
-  +  "timezone": "<TIMEZONE>",
-  ```
-
-## 4 (Optional): Further modifying
-
-All the following steps are optional.
-
-- Modify `.github/ISSUE_TEMPLATE`.
-- Create `.github/pages-template/_includes/footer_custom.html`.
-- Change the license.
-  - Modify `LICENSE`.
-  - Modify `package.json` at `license`.
-- Remove the Codecov badge of `README.md` to remove coverage status.
-- Amend the description of `README.md`.
-- Modify or remove the “Template” section of the `README.md`.
-- Modify `renovate.json`.
-- Remove `renovate.json` to remove automatic upgrades.
-
-## 5: Committing all the changes
-
-- Run `git commit -am "Fill template placeholders"`.
-- Run `git push origin`.
+1. Run `git commit -am "Fill template placeholders"`.
+2. Run `git push origin`.
