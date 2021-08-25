@@ -4,3 +4,5 @@
   - [Name branches](name-branches)
   - [Propose changes](propose-changes)
   - [Publish versions](publish-versions)
+  - [Backport changes](backport-changes)
+  - [Deprecate changes](deprecate-changes)
