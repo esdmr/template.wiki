@@ -56,7 +56,7 @@ gh repo create USER/REPO --confirm --public \
 
 ### Automatically
 
-Run `node placeholder.cjs` and fill the placeholders for the script to
+Run `node scripts/placeholder.js` and fill the placeholders for the script to
 automatically patch them in all files.
 
 ### Manually
@@ -76,7 +76,7 @@ automatically patch them in all files.
 - Clear `src/main.ts`.
 - Clear `test/main.ts`.
 - Delete every file under `examples`.
-- Delete `placeholder.cjs`.
+- Delete `scripts/placeholder.js`.
 
 ## Committing all the changes
 
