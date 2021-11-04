@@ -15,8 +15,8 @@
 This template requires [Node.JS][node] version 16 minimum. Ensure that you have
 installed the correct version of Node.JS by running `node --version`.
 
-This template recommends [pnpm][pnpm] version 6. Ensure that you have installed
-the correct version of pnpm by running `pnpm --version`.
+This template recommends [`pnpm`][pnpm] version 6. Ensure that you have
+installed the correct version of `pnpm` by running `pnpm --version`.
 
 [node]: https://nodejs.org/en/download/current
 [pnpm]: https://pnpm.io
@@ -72,7 +72,7 @@ automatically patch them in all files.
 - Modify `README` to refer to the correct project name, repository address, and
   description. Also remove the sections marked with
   `<!-- #region placeholder delete -->`.
-- Modify `renovate.json` to refer to the correct IANA timezone.
+- Modify `renovate.json` to refer to the correct IANA time zone.
 - Clear `src/main.ts`.
 - Clear `test/main.ts`.
 - Delete every file under `examples`.

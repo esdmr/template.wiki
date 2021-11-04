@@ -1,15 +1,16 @@
-# esdmr's Template Project
+# `esdmr`'s Template Project
 
 This is a template for TypeScript projects. It provides:
 
-- Linting via [XO][xojs],
+- Linting via [`XO`][xojs],
 - Testing and coverage report via [node-tap][node-tap],
-- Documentation via [api-extractor and api-documenter][rushstack], See issue [#52][gh-52].
-- Package management via [pnpm][pnpm],
+- Documentation via [`api-extractor` and `api-documenter`][rushstack], See issue
+  [#52][gh-52].
+- Package management via [`pnpm`][pnpm],
 - Versioning via [Changeset][changeset],
 - Semi-automatic dependency upgrades via [Renovate bot][renovate],
 - GitHub Workflows for automated testing and documentation,
-- And coverage status via [Codecov][codecov].
+- And coverage status via [`Codecov`][codecov].
 
 [xojs]: https://github.com/xojs/xo
 [node-tap]: https://github.com/tapjs/node-tap

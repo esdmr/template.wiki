@@ -14,7 +14,7 @@
 - [(First version only) Enabling GitHub Pages](#first-version-only-enabling-github-pages)
   - [Using GitHub](#using-github-1)
   - [Using curl](#using-curl)
-- [(Optional) Publish the new version on npm](#optional-publish-the-new-version-on-npm)
+- [(Optional) Publish the new version on `npm`](#optional-publish-the-new-version-on-npm)
 
 ## Apply the Changesets
 
@@ -33,8 +33,7 @@ pnpm run changeset:version
 
 The release branch should not exist. If it does, remove it before continuing.
 
-Run `git branch releases/MAJOR master` where `MAJOR` is the new major
-version.
+Run `git branch releases/MAJOR master` where `MAJOR` is the new major version.
 
 ### Patch or minor changes
 
@@ -67,9 +66,11 @@ CI is passing before continuing.
 ### Using GitHub
 
 1. Open the repository.
-2. Press on “Releases”. If it is not visible, press on “tags” and then select “Releases”.
+2. Press on “Releases”. If it is not visible, press on “tags” and then select
+   “Releases”.
 3. Press on “Create / Draft a new release”.
-4. Enter the tag version `v1.2.3` where `1.2.3` is the version in `package.json`.
+4. Enter the tag version `v1.2.3` where `1.2.3` is the version in
+   `package.json`.
 5. Copy the tag version into the release title.
 6. Copy the correct section of the `CHANGELOG.md` into the description.
 7. Press on “Publish release”.
@@ -108,8 +109,8 @@ creates the `gh-pages` branch once there is at least one release branch.
 
 *Note*: This API currently is a preview, and might change in the future.
 
-Run the following command, where `USER/REPO` is the name of the repository.
-This might require a personal access token.
+Run the following command, where `USER/REPO` is the name of the repository. This
+might require a personal access token.
 
 ```sh
 curl \
@@ -119,7 +120,7 @@ curl \
   -d '{"source":{"branch":"gh-pages","path":"/"}}'
 ```
 
-## (Optional) Publish the new version on npm
+## (Optional) Publish the new version on `npm`
 
 This can not be undone easily, double check if everything is correct.
 
