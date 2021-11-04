@@ -20,8 +20,8 @@ Do any modifications that is needed. Do not mix multiple changes together.
 
 ## Testing the changes
 
-1. Lint the project: `pnpm run lint`.
-2. Build the project: `pnpm run build`.
+1. Build the project: `pnpm run build`.
+2. Lint the project: `pnpm run lint`.
 3. Test the project: `pnpm run test`.
 
 ## Creating a Changeset
