@@ -1,4 +1,4 @@
-# `esdmr`'s Template Project
+# Template project
 
 This is a template for TypeScript projects. It provides:
 
