@@ -69,9 +69,8 @@ automatically patch them in all files.
 - Modify `LICENSE` to refer to the correct person.
 - Modify `package.json` to refer to the correct project name, repository
   address, and author. Also remove the private declaration.
-- Modify `README` to refer to the correct project name, repository address, and
-  description. Also remove the sections marked with
-  `<!-- #region placeholder delete -->`.
+- Remove `README.md`.
+- Rename `README.template.md` to `README.md` and modify the content.
 - Modify `renovate.json` to refer to the correct IANA time zone.
 - Clear `src/main.ts`.
 - Clear `test/main.ts`.
